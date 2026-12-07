@@ -76,7 +76,7 @@ export function randomSpawns(): { oni: Cell; runner: Cell } {
 }
 
 export function isDir(v: unknown): v is Dir {
-  return typeof v === 'string' && v in DELTA
+  return v === 'up' || v === 'down' || v === 'left' || v === 'right'
 }
 
 /** 壁なら元の位置のまま */
