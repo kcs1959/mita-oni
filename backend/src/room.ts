@@ -115,6 +115,7 @@ export class RoomDO extends DurableObject<Env> {
     } catch {
       return
     }
+    if (typeof msg !== 'object' || msg === null) return
     const m = msg as { type?: unknown; dir?: unknown }
     if (m.type === 'move' && isDir(m.dir) && player.inputs.length < MAX_QUEUED_INPUTS) {
       player.inputs.push(m.dir)
